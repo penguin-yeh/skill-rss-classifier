@@ -102,8 +102,12 @@ body.append(f'<div style="padding:24px 30px;border-top:1px solid #ddd8cc;backgro
 body.append(f'<div style="padding:16px 30px;border-top:1px solid #ddd8cc;font-family:{MONO};font-size:11px;color:#6b6459;text-align:center;background-color:#fffdf9">{esc(payload["footer_summary"])}</div>')
 body.append('</div></div>')
 
+FAVICON = ('<link rel="icon" href="favicon.svg" type="image/svg+xml">'
+           '<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">'
+           '<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">'
+           '<link rel="manifest" href="site.webmanifest">')
 doc = ('<!DOCTYPE html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-       f'<title>Penguin 每日報報 · {DATE}</title></head><body style="margin:0;background-color:#f2f0ea">\n' + '\n'.join(body) + '\n</body></html>\n')
+       f'<title>Penguin 每日報報 · {DATE}</title>{FAVICON}</head><body style="margin:0;background-color:#f2f0ea">\n' + '\n'.join(body) + '\n</body></html>\n')
 assert '<style' not in doc
 open(args.output, 'w', encoding='utf-8').write(doc)
 print('wrote', args.output, len(doc), 'bytes; cards with images:', doc.count('<img '))
