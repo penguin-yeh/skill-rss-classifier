@@ -65,8 +65,12 @@ def domain_html(d, idx):
     top_n = len(items)
     cards = '\n'.join(card(it, i + 1, color, d['is_technology']) for i, it in enumerate(items))
     h = [f'<div style="padding:24px 30px;border-top:3px solid {color};background-color:#fffdf9">',
-         f'  <table style="border-collapse:collapse;margin:0 0 10px"><tr><td style="background-color:{color};border-radius:3px;padding:4px 10px"><span style="font-family:{MONO};font-size:11px;color:#fff;letter-spacing:0.5px">{esc(d["name"])}</span></td><td style="padding:0 0 0 10px;font-family:{MONO};font-size:12px;color:#6b6459">{d["article_count"]} 篇 → Top {top_n}</td></tr></table>',
-         f'  <div style="font-family:{SERIF};font-size:14.5px;line-height:1.9;color:#1c1b19;margin:0 0 6px">{esc(d["summary"])}</div>',
+         f'  <table style="border-collapse:collapse;margin:0 0 10px"><tr><td style="background-color:{color};border-radius:3px;padding:4px 10px"><span style="font-family:{MONO};font-size:11px;color:#fff;letter-spacing:0.5px">{esc(d["name"])}</span></td><td style="padding:0 0 0 10px;font-family:{MONO};font-size:12px;color:#6b6459">{d["article_count"]} 篇 → Top {top_n}</td></tr></table>']
+    mobile_pts = d.get('mobile_summary') or []
+    if mobile_pts:
+        h.append('  <div class="dn-mobile-summary"><ul>' + ''.join(f'<li>{esc(p)}</li>' for p in mobile_pts) + '</ul></div>')
+    h.append(f'  <div style="font-family:{SERIF};font-size:14.5px;line-height:1.9;color:#1c1b19;margin:0 0 6px">{esc(d["summary"])}</div>')
+    h += [
          f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 0">\n{cards}\n</div>',
          f'<div style="background-color:#f5f3ff;border-radius:10px;padding:16px 18px;margin:20px 0 18px"><strong style="color:#5b21b6">評語：</strong><span style="color:#374151;font-size:13.5px;line-height:1.9;font-family:{SANS}">{esc(d["commentary"])}</span></div>']
     b = d.get('bonus_reading')
